@@ -1,0 +1,8 @@
+# ebook-dl skill
+interface:
+  display_name: ebook-dl 电子书工具
+  short_description: 搜索、下载和转换电子书的 CLI 工具
+  default_prompt: >-
+    Use the ebook-dl tool at resource/ebook-dl to search for, download,
+    or convert ebooks. Supports interactive search with pagination,
+    download by index number, and automatic format conversion via Calibre.

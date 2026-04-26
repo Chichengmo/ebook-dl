@@ -1,0 +1,20 @@
+#!/bin/sh
+# ebook-dl — 自动检测环境并运行
+DIR="$(cd "$(dirname "$0")" && pwd)"
+
+# 优先使用虚拟环境
+VENV="/tmp/ebook_venv/bin/python3"
+if [ -x "$VENV" ]; then
+    exec "$VENV" "$DIR/ebook-dl.py" "$@"
+fi
+
+# 系统全局安装有 cloudscraper 则直接用
+if python3 -c "import cloudscraper" 2>/dev/null; then
+    exec python3 "$DIR/ebook-dl.py" "$@"
+fi
+
+# 否则创建虚拟环境并安装
+echo "正在初始化虚拟环境..."
+python3 -m venv "$DIR/.venv"
+"$DIR/.venv/bin/pip" install cloudscraper beautifulsoup4 --quiet
+exec "$DIR/.venv/bin/python3" "$DIR/ebook-dl.py" "$@"
