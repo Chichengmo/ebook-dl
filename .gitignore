@@ -5,3 +5,9 @@ __pycache__/
 .env
 .venv
 .tmp
+
+# 下载的电子书文件（太大，不纳入版本控制）
+*.epub
+*.mobi
+*.azw3
+*.pdf
