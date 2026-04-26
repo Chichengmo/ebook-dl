@@ -11,3 +11,6 @@ __pycache__/
 *.mobi
 *.azw3
 *.pdf
+
+# Homebrew tap（独立仓库，不包含在此）
+homebrew-tap/
